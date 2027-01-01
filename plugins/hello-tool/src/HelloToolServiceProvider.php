@@ -12,6 +12,6 @@ class HelloToolServiceProvider extends ServiceProvider
         $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'hello-tool');
 
-        $this->app->make(ToolRegistry::class)->register(new HelloTool());
+        $this->app->make(ToolRegistry::class)->register(new HelloTool);
     }
 }

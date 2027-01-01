@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "techysavvy/host",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "The techysavvy host app: discovers the installed tool plugins and lists them on its home page.",
+    "keywords": ["laravel", "monorepo", "plugins"],
     "license": "MIT",
     "repositories": [
         {
@@ -24,6 +24,7 @@
         "techysavvy/env-diff": "*",
         "techysavvy/hello-tool": "*",
         "techysavvy/photo-tweaker": "*",
+        "techysavvy/qr-forge": "*",
         "techysavvy/ui": "*"
     },
     "require-dev": {

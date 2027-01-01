@@ -15,7 +15,7 @@ class PhraseGenerator
 
     public function generate(): string
     {
-        $generator = new Password();
+        $generator = new Password;
         $generator->disableWordModifier(true);
         $generator->setSeparators('-');
         $generator->alwaysUseSeparators(true);

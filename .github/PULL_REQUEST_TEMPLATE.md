@@ -10,7 +10,7 @@
 - [ ] Branding/UI uses `plugins/ui`'s `<x-ui::...>` components rather than duplicated markup/styles.
 - [ ] Tests were added/updated in the correct location (`plugins/<name>/tests` for plugin behavior, `host/tests` for host-level seams).
 - [ ] `make test` passes locally.
-- [ ] `cd host && ./vendor/bin/pint` passes locally (or was run with no changes needed).
+- [ ] `make lint` passes locally (`make format` fixes style issues).
 
 ## Related issue
 

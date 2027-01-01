@@ -3,6 +3,7 @@
 namespace Techysavvy\DocToMarkdown\Tests\Feature;
 
 use Illuminate\Http\UploadedFile;
+use Techysavvy\DocToMarkdown\Tests\Support\MinimalPdfBuilder;
 use Techysavvy\DocToMarkdown\Tests\TestCase;
 
 class ConvertRejectsUnsupportedFileTest extends TestCase
@@ -39,7 +40,7 @@ class ConvertRejectsUnsupportedFileTest extends TestCase
 
     public function test_it_reports_a_file_with_no_extractable_text(): void
     {
-        $pdf = \Techysavvy\DocToMarkdown\Tests\Support\MinimalPdfBuilder::build([['']]);
+        $pdf = MinimalPdfBuilder::build([['']]);
         $path = tempnam(sys_get_temp_dir(), 'empty-pdf-').'.pdf';
         file_put_contents($path, $pdf);
         $file = new UploadedFile($path, 'scan.pdf', 'application/pdf', null, true);
@@ -54,7 +55,7 @@ class ConvertRejectsUnsupportedFileTest extends TestCase
 
     public function test_it_picks_the_converter_from_the_file_content_not_its_name(): void
     {
-        $pdf = \Techysavvy\DocToMarkdown\Tests\Support\MinimalPdfBuilder::build([['Really a pdf.']]);
+        $pdf = MinimalPdfBuilder::build([['Really a pdf.']]);
         $path = tempnam(sys_get_temp_dir(), 'renamed-').'.docx';
         file_put_contents($path, $pdf);
         $file = new UploadedFile($path, 'renamed.docx', 'application/pdf', null, true);

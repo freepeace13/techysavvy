@@ -11,7 +11,7 @@ namespace Techysavvy\DocToMarkdown\Tests\Support;
 class MinimalPdfBuilder
 {
     /**
-     * @param array<int, string[]> $pages Each entry is a page's lines; an empty string is a blank line (paragraph break).
+     * @param  array<int, string[]>  $pages  Each entry is a page's lines; an empty string is a blank line (paragraph break).
      */
     public static function build(array $pages): string
     {
@@ -36,7 +36,7 @@ class MinimalPdfBuilder
         foreach ($pages as $i => $lines) {
             $pageNum = $pageObjNums[$i];
             $contentNum = $contentObjNums[$pageNum];
-            $objects[$pageNum] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
+            $objects[$pageNum] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] '
                 ."/Resources << /Font << /F1 {$fontObjNum} 0 R >> >> /Contents {$contentNum} 0 R >>";
             $objects[$contentNum] = self::contentStream($lines);
         }

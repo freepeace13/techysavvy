@@ -13,9 +13,7 @@ class RequiredAssets
     /** @var list<string> */
     private array $names = [];
 
-    public function __construct(private readonly AssetRegistry $registry)
-    {
-    }
+    public function __construct(private readonly AssetRegistry $registry) {}
 
     public function add(string $name): void
     {
