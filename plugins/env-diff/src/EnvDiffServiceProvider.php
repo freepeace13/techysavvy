@@ -14,7 +14,7 @@ class EnvDiffServiceProvider extends ServiceProvider
         $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'env-diff');
 
-        $this->app->make(ToolRegistry::class)->register(new EnvDiff());
+        $this->app->make(ToolRegistry::class)->register(new EnvDiff);
 
         $this->app->make(AssetRegistry::class)->register('env-diff', new AssetBundle(
             directory: __DIR__.'/../resources/dist',
