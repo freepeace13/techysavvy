@@ -47,7 +47,7 @@ Only when every finding is fixed or explicitly deferred by the user:
 
 | Thought | Reality |
 |---|---|
-| "CI is green, so it's done" | Check what CI actually runs for this plugin (Makefile/CI entries). |
+| "CI is green, so it's done" | Check what CI actually runs for this plugin (its `Plugin (<kebab>)` job). |
 | "The unit tests probably cover R3" | Find the test or mark it `untested`. |
 | "Small fix, I'll just add the button" | Missing requirement → proving test first. |
 | "Open the PR now, fix in follow-ups" | Only if the user defers the findings explicitly. |

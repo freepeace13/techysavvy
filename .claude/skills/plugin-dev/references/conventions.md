@@ -15,7 +15,7 @@ Authoritative background: `CLAUDE.md` (the rules PRs are reviewed against) and `
 | Composer runs from `host/` | `composer ... --working-dir=host` or `cd host && composer ...`. |
 | Provider auto-discovery | `extra.laravel.providers` in the plugin's `composer.json`. Never edit `host/config/app.php`. |
 
-Root-level files that *list* plugins (`Makefile` `install` target, `.github/workflows/ci.yml`) are build plumbing, not tool logic — a plugin that owns an npm build or its own phpunit suite must be added there.
+The `Makefile` and `.github/workflows/ci.yml` discover plugins from the files they ship (`package.json`, `vite.config.js`, `phpunit.xml`). Never add a plugin to them by name.
 
 ## Derived names
 
@@ -52,7 +52,7 @@ Only when the tool needs bundled JS/CSS (an npm dependency, non-trivial client l
    ```
    (`Techysavvy\Core\Assets\AssetBundle`, `Techysavvy\Core\Assets\AssetRegistry`.)
 4. The view opts in with `@pluginAssets('<kebab>')` at the top. The `ui` layout emits the tags.
-5. Add `npm install`/`npm run build --prefix plugins/<kebab>` to the `Makefile` `install` target and to CI's install/build steps (and `npm test --prefix ...` if it has JS tests).
+5. Commit `package-lock.json`: `make install` and CI run `npm ci`. Both pick the plugin up from its `package.json` and `vite.config.js`, and run its `test` script if it has one.
 
 Never: hand-written `<script src>`/`<link>` tags for the bundle, inline `<script>`/`<style>` blocks, adding the plugin to `host/`'s Vite build, or `vendor:publish`.
 

@@ -44,7 +44,7 @@ Task 0 of every new-plugin plan. Produces a plugin that boots, registers its car
    composer install --working-dir=plugins/<kebab>
    ```
 
-8. **CI** — add a "Run <kebab> plugin tests" step to `.github/workflows/ci.yml` mirroring qr-forge's.
+8. **CI** — nothing to edit: the workflow and `make test` find the plugin by its `phpunit.xml`. Commit `composer.lock` so CI installs what you tested.
 
 9. **Leave `host/tests/Feature/ToolListingTest.php` alone** — it loops `ToolRegistry::all()` and already covers the new tool.
 
