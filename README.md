@@ -18,6 +18,7 @@ Small, self-hosted web tools in one Laravel app. Each tool is its own plugin, so
 | 🖼️ [Photo Tweaker](plugins/photo-tweaker/README.md) | Crops, rotates, flips and resizes an image, then exports PNG, JPEG or WebP | Stays in your browser |
 | 🔳 [QR Forge](plugins/qr-forge/README.md) | Turns text or a URL into a QR code, as PNG or SVG | Stays in your browser |
 | 🔍 [EnvDiff](plugins/env-diff/README.md) | Compares two `.env` files, flags likely secrets and generates a clean `.env.example` | Stays in your browser |
+| 🪝 [Webhook Inspector](plugins/webhook-inspector/README.md) | Gives you a throwaway URL and shows each request sent to it, live | Stored on the server, expires after 24 hours by default |
 
 [Hello Tool](plugins/hello-tool/README.md) is also installed. It does nothing useful: it's the smallest working plugin, there to copy from.
 

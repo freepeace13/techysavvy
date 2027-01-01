@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0a361a663e4940c34426db5a104abca4",
+    "content-hash": "3807833cec44bfea5607c585465c6d24",
     "packages": [
         {
             "name": "brick/math",
@@ -6551,6 +6551,48 @@
                 "proprietary"
             ],
             "description": "Shared branding assets and generic UI components for the host app and every tool plugin.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "techysavvy/webhook-inspector",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../plugins/webhook-inspector",
+                "reference": "efd5f418076c64ade34b1016a8063101f3dc3319"
+            },
+            "require": {
+                "illuminate/support": "^13.0",
+                "php": "^8.4",
+                "techysavvy/core": "*",
+                "techysavvy/ui": "*"
+            },
+            "require-dev": {
+                "orchestra/testbench": "^11.2",
+                "phpunit/phpunit": "^12.5"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Techysavvy\\WebhookInspector\\WebhookInspectorServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Techysavvy\\WebhookInspector\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Techysavvy\\WebhookInspector\\Tests\\": "tests/"
+                }
+            },
+            "description": "Get a throwaway URL and watch incoming webhooks arrive live.",
             "transport-options": {
                 "symlink": true,
                 "relative": true
