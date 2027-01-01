@@ -11,7 +11,7 @@ class ConvertDocxTest extends TestCase
 {
     public function test_it_converts_an_uploaded_docx_to_markdown(): void
     {
-        $phpWord = new PhpWord();
+        $phpWord = new PhpWord;
         $phpWord->addTitleStyle(1, ['bold' => true, 'size' => 20]);
         $phpWord->addSection()->addTitle('Report', 1);
         $phpWord->getSections()[0]->addText('A short paragraph.');

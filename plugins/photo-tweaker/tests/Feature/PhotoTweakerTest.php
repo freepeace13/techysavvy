@@ -2,10 +2,9 @@
 
 namespace Techysavvy\PhotoTweaker\Tests\Feature;
 
-use Techysavvy\PhotoTweaker\Tests\TestCase;
-
 use Techysavvy\Core\ToolRegistry;
 use Techysavvy\PhotoTweaker\PhotoTweaker;
+use Techysavvy\PhotoTweaker\Tests\TestCase;
 
 class PhotoTweakerTest extends TestCase
 {
@@ -13,12 +12,12 @@ class PhotoTweakerTest extends TestCase
     {
         $names = collect($this->app->make(ToolRegistry::class)->all())->map(fn ($tool) => $tool->name())->all();
 
-        $this->assertContains((new PhotoTweaker())->name(), $names);
+        $this->assertContains((new PhotoTweaker)->name(), $names);
     }
 
     public function test_home_route_renders_the_tool(): void
     {
-        $this->get((new PhotoTweaker())->url())
+        $this->get((new PhotoTweaker)->url())
             ->assertOk()
             ->assertSee('Photo Tweaker')
             ->assertSee('accept="image/*"', escape: false);

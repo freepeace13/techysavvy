@@ -15,8 +15,7 @@ class AssetRenderer
     public function __construct(
         private readonly AssetRegistry $registry,
         private readonly RequiredAssets $required,
-    ) {
-    }
+    ) {}
 
     public function styles(): HtmlString
     {

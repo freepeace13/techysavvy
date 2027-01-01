@@ -12,12 +12,12 @@ class QrForgeTest extends TestCase
     {
         $names = collect($this->app->make(ToolRegistry::class)->all())->map(fn ($tool) => $tool->name())->all();
 
-        $this->assertContains((new QrForge())->name(), $names);
+        $this->assertContains((new QrForge)->name(), $names);
     }
 
     public function test_home_route_renders_the_tool(): void
     {
-        $this->get((new QrForge())->url())
+        $this->get((new QrForge)->url())
             ->assertOk()
             ->assertSee('QR Forge');
     }
