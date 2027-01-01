@@ -1,8 +1,10 @@
 version: 2
 
 updates:
+  # host/ only: its lock covers every plugin's runtime dependencies. Grouping it
+  # with /plugins/* fails with "No composer.json!", as they are path dependencies.
   - package-ecosystem: composer
-    directories: ["/host", "/plugins/*"]
+    directory: /host
     schedule:
       interval: monthly
     groups:
