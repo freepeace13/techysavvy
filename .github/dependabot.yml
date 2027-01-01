@@ -1,0 +1,23 @@
+version: 2
+
+updates:
+  - package-ecosystem: composer
+    directories: ["/host", "/plugins/*"]
+    schedule:
+      interval: monthly
+    groups:
+      composer:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directories: ["/host", "/plugins/*"]
+    schedule:
+      interval: monthly
+    groups:
+      npm:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
