@@ -16,7 +16,7 @@ class DocToMarkdownServiceProvider extends ServiceProvider
         $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'doc-to-markdown');
 
-        $this->app->make(ToolRegistry::class)->register(new DocToMarkdownTool());
+        $this->app->make(ToolRegistry::class)->register(new DocToMarkdownTool);
 
         // The plugin builds its own JS (see package.json / vite.config.js); core serves
         // the bundle straight from resources/dist and emits the tag for pages that

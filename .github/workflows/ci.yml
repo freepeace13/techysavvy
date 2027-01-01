@@ -6,79 +6,95 @@ on:
   pull_request:
     branches: [main]
 
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+permissions:
+  contents: read
 
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PHP_VERSION: "8.4"
+  NODE_VERSION: "24"
+
+jobs:
+  # Installs the way the README tells people to, so a broken setup fails here.
+  host:
+    name: Host app and code style
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
         with:
-          php-version: "8.4"
+          php-version: ${{ env.PHP_VERSION }}
           coverage: none
 
-      - name: Install PHP dependencies
-        run: composer install --working-dir=host --prefer-dist --no-progress
-
-      - name: Lint (Pint)
-        run: cd host && ./vendor/bin/pint --test
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            host/package-lock.json
+            plugins/*/package-lock.json
 
-      - name: Install JS dependencies
+      - name: Validate host/composer.json and its lock
+        run: composer validate --working-dir=host --no-check-all --no-check-publish
+
+      - name: Set up the app
+        run: make setup
+
+      - name: Check code style (Pint)
+        run: make lint
+
+      - name: Run host tests
+        run: make test-host
+
+  # Every plugin with a phpunit.xml or a vite.config.js gets its own job below.
+  discover:
+    name: Find plugins
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      plugins: ${{ steps.find.outputs.plugins }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: find
         run: |
-          npm install --prefix plugins/ui
-          npm install --prefix plugins/doc-to-markdown
-          npm install --prefix plugins/drop-share
-          npm install --prefix plugins/photo-tweaker
-          npm install --prefix plugins/qr-forge
-          npm install --prefix plugins/webhook-inspector
-          npm install --prefix host
+          plugins=$(find plugins -mindepth 2 -maxdepth 2 \( -name phpunit.xml -o -name vite.config.js \) -printf '%h\n' \
+            | xargs -n1 basename | sort -u | jq -Rnc '[inputs]')
+          echo "plugins=$plugins" | tee -a "$GITHUB_OUTPUT"
 
-      - name: Build frontend assets
-        run: npm run build --prefix host
+  plugin:
+    name: Plugin (${{ matrix.plugin }})
+    needs: discover
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        plugin: ${{ fromJSON(needs.discover.outputs.plugins) }}
+    steps:
+      - uses: actions/checkout@v7
 
-      # Tool plugins that own their JS build their own bundle. Without this,
-      # the page renders a <script> tag pointing at an asset that was never
-      # built or published, and CI stays green while the tool is broken.
-      - name: Build plugin assets
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          coverage: none
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      # The JS bundle tests run against the real build output.
+      - name: Build assets
+        if: hashFiles(format('plugins/{0}/vite.config.js', matrix.plugin)) != ''
+        working-directory: plugins/${{ matrix.plugin }}
         run: |
-          npm run build --prefix plugins/doc-to-markdown
-          npm run build --prefix plugins/drop-share
-          npm run build --prefix plugins/photo-tweaker
-          npm run build --prefix plugins/qr-forge
-          npm run build --prefix plugins/webhook-inspector
-
-      - name: Test plugin assets
-        run: |
-          npm test --prefix plugins/doc-to-markdown
-          npm test --prefix plugins/qr-forge
-          npm test --prefix plugins/webhook-inspector
-
-      - name: Copy environment file
-        run: cp host/.env.example host/.env
-
-      - name: Generate application key
-        run: cd host && php artisan key:generate
+          npm ci
+          npm run build
 
       - name: Run tests
-        run: cd host && php artisan test
-
-      - name: Run core plugin tests
-        run: |
-          composer install --working-dir=plugins/core --prefer-dist --no-progress
-          cd plugins/core && vendor/bin/phpunit
-
-      - name: Run qr-forge plugin tests
-        run: |
-          composer install --working-dir=plugins/qr-forge --prefer-dist --no-progress
-          cd plugins/qr-forge && vendor/bin/phpunit
-
-      - name: Run webhook-inspector plugin tests
-        run: |
-          composer install --working-dir=plugins/webhook-inspector --prefer-dist --no-progress
-          cd plugins/webhook-inspector && vendor/bin/phpunit
+        run: make test-plugin P=${{ matrix.plugin }}

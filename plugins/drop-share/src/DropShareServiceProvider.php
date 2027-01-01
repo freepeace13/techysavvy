@@ -22,7 +22,7 @@ class DropShareServiceProvider extends ServiceProvider
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'drop-share');
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
 
-        $this->app->make(ToolRegistry::class)->register(new DropShareTool());
+        $this->app->make(ToolRegistry::class)->register(new DropShareTool);
 
         $this->app->make(AssetRegistry::class)->register('drop-share', new AssetBundle(
             directory: __DIR__.'/../resources/dist',

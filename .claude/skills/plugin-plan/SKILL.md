@@ -24,7 +24,7 @@ The spec file exists with `Status: Approved`. If not → `plugin-spec` first.
    - add a row to the spec's Decisions table with your recommended choice, Source `proposed`, set spec `Status: Draft`;
    - after the pass, show the user all new rows in one message and get approval (per `plugin-spec`'s gate); flip to `user`, `Status: Approved`, commit `docs(<kebab>): resolve spec gaps`.
    Write the plan only against an Approved spec. The plan has no "Decisions" section.
-3. **Write** `plugins/<kebab>/docs/plans/YYYY-MM-DD-<slug>.md` from `plan-template.md`. New plugin → Task 0 is the scaffold (`scaffold-recipe.md`, verbatim steps + verify). Asset bundle, Makefile and CI lines are their own task, placed when JS is introduced.
+3. **Write** `plugins/<kebab>/docs/plans/YYYY-MM-DD-<slug>.md` from `plan-template.md`. New plugin → Task 0 is the scaffold (`scaffold-recipe.md`, verbatim steps + verify). The asset bundle is its own task, placed when JS is introduced; the Makefile and CI discover plugins and need no edit.
 4. **Coverage.** Every `R` in the spec appears in the coverage table with the task(s) and test(s) that prove it. A requirement with no test → add a task or a test.
 5. **Hand off.** Commit `docs(<kebab>): add plan <slug>`. Show the user the path and the task list (one line each). Then:
    - user already asked for execution to follow → continue with `plugin-execute`;
