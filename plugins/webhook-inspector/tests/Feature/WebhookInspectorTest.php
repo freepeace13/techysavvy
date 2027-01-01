@@ -12,12 +12,12 @@ class WebhookInspectorTest extends TestCase
     {
         $names = collect($this->app->make(ToolRegistry::class)->all())->map(fn ($tool) => $tool->name())->all();
 
-        $this->assertContains((new WebhookInspector())->name(), $names);
+        $this->assertContains((new WebhookInspector)->name(), $names);
     }
 
     public function test_home_route_renders_the_tool(): void
     {
-        $this->get((new WebhookInspector())->url())
+        $this->get((new WebhookInspector)->url())
             ->assertOk()
             ->assertSee('Webhook Inspector');
     }

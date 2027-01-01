@@ -23,7 +23,7 @@ class WebhookInspectorServiceProvider extends ServiceProvider
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'webhook-inspector');
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
 
-        $this->app->make(ToolRegistry::class)->register(new WebhookInspector());
+        $this->app->make(ToolRegistry::class)->register(new WebhookInspector);
 
         $this->app->make(AssetRegistry::class)->register('webhook-inspector', new AssetBundle(
             directory: __DIR__.'/../resources/dist',
