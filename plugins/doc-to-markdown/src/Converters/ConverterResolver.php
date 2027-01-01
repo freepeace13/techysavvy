@@ -7,8 +7,7 @@ class ConverterResolver
     public function __construct(
         private readonly DocxConverter $docxConverter,
         private readonly PdfConverter $pdfConverter,
-    ) {
-    }
+    ) {}
 
     public function resolve(string $extension): DocumentConverter
     {

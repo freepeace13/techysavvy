@@ -2,7 +2,6 @@
 
 namespace Techysavvy\DropShare\Tests;
 
-use Illuminate\Foundation\Application;
 use Orchestra\Testbench\TestCase as BaseTestCase;
 use Techysavvy\Core\CoreServiceProvider;
 use Techysavvy\DropShare\DropShareServiceProvider;

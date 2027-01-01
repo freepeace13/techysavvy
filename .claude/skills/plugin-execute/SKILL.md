@@ -36,7 +36,7 @@ Route by where the fix lands:
 |---|---|
 | Only files the current task lists, without changing behavior the spec defines (test setup, wrong import name, wrong expected-output text) | Fix it. Add a `Deviation:` line under the task in the plan. Continue. |
 | Behavior the spec defines, or a test's expected values (fixtures, assertions) | Stop the task. The spec decides; if it's silent → ask the user. Never edit an assertion or fixture to match your output. |
-| Anything outside `plugins/<kebab>/` — `plugins/ui`, `plugins/core`, another plugin, `host/` — beyond what the plan lists (`host/composer.json`/lock, `Makefile`, CI) | Stop the task. Ask the user, with options. First option: the existing precedent that stays inside the plugin (e.g. qr-forge styles a plain `<select>` with a `$fieldClass` string of `ui` tokens rather than adding `<x-ui::select>`). |
+| Anything outside `plugins/<kebab>/` — `plugins/ui`, `plugins/core`, another plugin, `host/` — beyond what the plan lists (`host/composer.json`/lock) | Stop the task. Ask the user, with options. First option: the existing precedent that stays inside the plugin (e.g. qr-forge styles a plain `<select>` with a `$fieldClass` string of `ui` tokens rather than adding `<x-ui::select>`). |
 | An environment failure (missing `.env`, unbuilt assets, `ViteManifestNotFoundException`) | Run `verify.md` prep, rerun. Still failing → check whether `main` fails too; report either way. |
 
 **User away?** A stopped task is recorded, not improvised: write `Blocked:` + the question under it in the plan, then continue only with later tasks that don't depend on it. When nothing independent remains, stop and report.

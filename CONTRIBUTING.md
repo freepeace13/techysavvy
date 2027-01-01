@@ -74,10 +74,16 @@ layout starts Alpine. Details: the "Plugin assets" entry in
 ## Development setup
 
 ```sh
-make install   # composer install + npm install inside host/ and plugins/ui
-make serve     # php artisan serve
-make test      # php artisan test
+make setup     # first run: install everything, build assets, create .env, key and database
+make serve     # http://localhost:8000
+make test      # host tests, then every plugin's PHP and JS tests
+make lint      # check code style; `make format` fixes it
 ```
+
+You need PHP 8.4+ with the SQLite extension, Composer 2 and Node 24. After
+pulling changes, `make install` refreshes dependencies and rebuilds assets. To
+work on one plugin, `make test-plugin P=<name>` runs just its tests. `make`
+alone lists every command.
 
 Composer commands run with `host/` as the working directory
 (`composer install --working-dir=host`, or `cd host && composer ...`).
@@ -87,8 +93,9 @@ Composer commands run with `host/` as the working directory
 1. Fork the repo and create a branch off `main`.
 2. Make your change, following the ground rules above.
 3. Add or update tests in the correct location (see "Ground rules").
-4. Run `make test` and `cd host && ./vendor/bin/pint` locally — both must
-   pass before you open a PR; CI re-checks the same two commands.
+4. Run `make test` and `make lint` locally — both must pass before you open a
+   PR; CI runs the same checks. It finds plugins by their `phpunit.xml` and
+   `vite.config.js`, so a new plugin needs no workflow or Makefile edit.
 5. Open a PR against `main` and fill in the PR template. Keep PRs focused:
    one tool or one fix per PR is easier to review than a bundle of
    unrelated changes.

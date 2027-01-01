@@ -11,7 +11,7 @@ class ToolRegistry
 
     public function __construct()
     {
-        $this->tools = new Collection();
+        $this->tools = new Collection;
     }
 
     public function register(ToolContract $tool): void

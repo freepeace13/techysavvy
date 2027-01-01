@@ -12,5 +12,5 @@ Run against the branch diff (`git diff main...HEAD`). Each item is a finding if 
 | 6 | Assets declared via `AssetRegistry` + `@pluginAssets`; plugin not in `host/vite.config.js`; no `vendor:publish` | read provider + view; `git diff main...HEAD -- host/vite.config.js` |
 | 7 | UI uses `<x-ui::...>` where a component exists; no copied ui markup; styling is Tailwind utilities + `ui` tokens, not custom CSS classes | read views; `grep -rn 'class="[a-z-]*-' plugins/<kebab>/resources/views` for plugin-named classes |
 | 8 | Plugin tests don't extend host's `Tests\TestCase`; host tests don't name this plugin | `grep -rn 'Tests\\TestCase' plugins/<kebab>/tests`; `grep -rn '<Name>' host/tests` |
-| 9 | Makefile + CI updated if the plugin has an npm build or its own phpunit suite | read diff of `Makefile`, `.github/workflows/ci.yml` |
+| 9 | Plugin is discoverable by `make` and CI: `phpunit.xml` if it has PHP tests, `package.json` + `package-lock.json` + `vite.config.js` if it has a JS build; not listed by name in either | `make test-plugin P=<kebab>` |
 | 10 | README states current behavior; unbuilt items marked Planned; spec status updated | read |

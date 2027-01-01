@@ -14,9 +14,7 @@ class DropShareService
 {
     private const MAX_PHRASE_ATTEMPTS = 5;
 
-    public function __construct(private readonly PhraseGenerator $phraseGenerator)
-    {
-    }
+    public function __construct(private readonly PhraseGenerator $phraseGenerator) {}
 
     public function store(UploadedFile $file): SharedFile
     {

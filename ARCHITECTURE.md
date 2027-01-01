@@ -137,13 +137,14 @@ is bootable on its own.
 ## Testing philosophy
 
 - Tests exercise **behavior through the seam** — a real HTTP request into a
-  plugin's route, through the fully-booted `host/` app — rather than
+  plugin's route, through a fully-booted Laravel app — rather than
   asserting on internal provider wiring or reflecting into the container to
   check bindings.
 - Each plugin owns its own feature tests, colocated with the plugin
-  (`plugins/<plugin-name>/tests/`), runnable in isolation or as part of the
-  full suite (run from `host/`, which is where the booted application and
-  test runner live).
+  (`plugins/<plugin-name>/tests/`). They boot their own app with
+  `orchestra/testbench` and run from the plugin's own `vendor/`, so a plugin
+  is testable without `host/`. `make test` runs the host suite and then every
+  plugin's; CI gives each plugin its own job.
 - A host-level feature test hits the home page and asserts a registered
   tool's name, description, and a link with `href` equal to its `url()` are
   present — proving the full path (plugin boots → registers into

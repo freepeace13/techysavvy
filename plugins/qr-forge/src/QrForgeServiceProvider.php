@@ -14,7 +14,7 @@ class QrForgeServiceProvider extends ServiceProvider
         $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'qr-forge');
 
-        $this->app->make(ToolRegistry::class)->register(new QrForge());
+        $this->app->make(ToolRegistry::class)->register(new QrForge);
 
         $this->app->make(AssetRegistry::class)->register('qr-forge', new AssetBundle(
             directory: __DIR__.'/../resources/dist',
